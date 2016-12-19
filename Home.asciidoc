@@ -1,0 +1,29 @@
+Welcome to the huos3203.github.io wiki!
+```r
+#./init-ios.sh
+cd ios
+for file in $(ls -F ./ | grep ffmpeg-); do cp ./SMS4/*  $file/libavformat/ ;done
+./compile-ffmpeg.sh clean
+./compile-ffmpeg.sh all
+pwd
+#jenkins工作空间
+ffmpeg="/Users/admin/.jenkins/jobs/PBB_job/workspace/IJKMediaPlayer/ffmpeg/"
+#git项目工作空间
+PBB_SSH="/Users/admin/Downloads/GitRepos/git@OSC/PBB_SSH/IJKMediaPlayer/ffmpeg/"
+if [ ! -d $ffmpeg]; then 
+ mkdir $ffmpeg 
+fi 
+cp -R ./build/universal $ffmpeg
+cp -R ./build/universal $PBB_SSH
+
+
+cd ~/MyBlog/source/_posts
+#合并时出问题，需要reset的改变，再执行pull合并
+git add .   
+git reset -q --hard HEAD
+git pull
+#将资源文件copy到blog资源目录中
+cp images/* ../images/
+cd ~/MyBlog
+rake gen_deploy
+```
